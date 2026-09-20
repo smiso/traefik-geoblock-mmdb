@@ -507,7 +507,14 @@ func (db *countryDB) decode(off, base uint32, depth int) (interface{}, uint32, e
 		}
 		return arr, cur, nil
 	case 14: // boolean: size is the value (0/1); no payload bytes
-		return size != 0, off, nil
+		// The value is deliberately assigned to an interface{} variable first.
+		// A comparison expression directly in the return makes Yaegi - the
+		// interpreter Traefik plugins run in - call SetBool on an interface
+		// value, which panics. Every record with boolean fields is affected,
+		// and GeoLite2-Country carries country.is_in_european_union for every
+		// EU member state.
+		var b interface{} = size != 0
+		return b, off, nil
 	default:
 		// double(3), bytes(4), int32(8), float(15), container(12), end(13), ...
 		// We don't need their values for a country lookup; just skip the payload.
