@@ -62,7 +62,7 @@ experimental:
   plugins:
     geoblock:
       moduleName: github.com/smiso/traefik-geoblock-mmdb
-      version: v0.3.0
+      version: v0.3.1
 ```
 
 **2. Define the middleware(s)** in the **dynamic** configuration (`config.yml`),
